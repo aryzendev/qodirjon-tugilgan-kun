@@ -103,6 +103,15 @@ section{padding:80px 0;position:relative;overflow:hidden}
 
 /* gallery */
 .gal{background:var(--soft)}
+.mos{columns:3 260px;column-gap:18px;margin-top:34px}
+.mos figure{break-inside:avoid;margin:0 0 18px;background:var(--card);border-radius:18px;padding:10px 10px 14px;overflow:hidden;transition:transform .4s,box-shadow .4s,opacity .8s}
+.mos figure.in:hover{transform:translateY(-8px) rotate(-.8deg);box-shadow:0 22px 38px rgba(60,10,20,.28);transition-delay:0s}
+.mos .im{overflow:hidden;border-radius:12px}
+.mos img{width:100%;cursor:zoom-in;transition:transform .9s}
+.mos figure:hover img{transform:scale(1.07)}
+.mos figcaption{font:500 16px Rubik;margin-top:10px;text-align:center}
+.mos figure.rv{transform:translateY(50px) rotate(var(--t,0deg)) scale(.92)}
+.mos figure.rv.in{transform:none}
 .track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 8px 22px;scrollbar-width:thin}
 .track figure{flex:0 0 auto;margin:0;width:min(78vw,380px);scroll-snap-align:center;background:#fff;color:#3b0a18;padding:12px 12px 16px;border-radius:6px;box-shadow:0 12px 26px rgba(60,10,20,.2);transition:transform .4s,box-shadow .4s}
 .track figure:nth-child(odd){transform:rotate(-1.5deg)}.track figure:nth-child(even){transform:rotate(1.5deg)}
@@ -232,6 +241,14 @@ footer p{font:400 17px Nunito;margin:12px 0 0;opacity:.8}
 
 <section>
   <div class="wrap">
+    <h2 class="rv">Yillar o'tsa ham — birgamiz</h2>
+    <p class="lead rv" style="--d:.1s">Ulg'aydik, kostyum kiydik, xizmatga bordik — lekin davramiz o'sha-o'sha.</p>
+    <div class="mos" id="mos"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <h2 class="rv">Qodirjonning yulduz lahzalari</h2>
     <p class="lead rv" style="--d:.1s">Videoni qo'yganda fon musiqasi o'zi to'xtab turadi.</p>
     <div class="vids">
@@ -306,13 +323,19 @@ const pics=[
  ["r4","Hamma bir rasmga sig'sin!"],["r5","Uchtalik — qishki uchrashuv"],["r2","Kechki hovuz va binafsha chiroqlar"],
  ["r3","Hovuz bo'yida qahramon pozasi"],["r15","Qamish soyasida choy"],["r11","Duo vaqti"],["r17","To'yda — eng chiroyli joyda"]
 ];
+const pics2=[
+ ["r18","Oqshom bazmida — ko'rkam uchtalik"],["r21","Amir Temur xiyobonida tungi sayr"],["r20","Harbiy formadagi do'stlarimiz bilan"],
+ ["r25","Mehmondorchilikda hammamiz bir safda"],["r22","Afsona Land sayri"],["r24","Forma — g'urur!"],
+ ["r19","Kostyum kiyib, bir safda"],["r23","Beshovlon — dala yo'lida"]
+];
+$('#mos').innerHTML=pics2.map((p,i)=>`<figure class="rv" style="--d:${(i%3)*.12}s;--t:${i%2?3:-3}deg"><div class="im"><img loading="lazy" src="media/${p[0]}.jpg" alt="${p[1]}"></div><figcaption>${p[1]}</figcaption></figure>`).join('');
 const tr=$('#track');
 tr.innerHTML=pics.map(p=>`<figure><div class="im"><img loading="lazy" src="media/${p[0]}.jpg" alt="${p[1]}"></div><figcaption>${p[1]}</figcaption></figure>`).join('');
 const step=d=>tr.scrollBy({left:d*(tr.firstElementChild.offsetWidth+22),behavior:'smooth'});
 $('#prev').onclick=()=>step(-1);$('#fwd').onclick=()=>step(1);
 tr.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)});
 const lb=$('#lb');
-tr.addEventListener('click',e=>{if(e.target.tagName=='IMG'){$('#lbi').src=e.target.src;$('#lbi').alt=e.target.alt;lb.classList.add('show')}});
+[tr,$('#mos')].forEach(g=>g.addEventListener('click',e=>{if(e.target.tagName=='IMG'){$('#lbi').src=e.target.src;$('#lbi').alt=e.target.alt;lb.classList.add('show')}}));
 lb.onclick=e=>{if(e.target!=$('#lbi'))lb.classList.remove('show')};
 addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('show')});
 
@@ -347,7 +370,7 @@ const show=t=>{for(let i=0;i<t;i++)setTimeout(()=>burst(innerWidth*(.15+Math.ran
 const rain=()=>{for(let i=0;i<8;i++)setTimeout(()=>burst(Math.random()*innerWidth,-10,25),i*150)};
 
 /* tap anywhere: little sparkle */
-addEventListener('pointerdown',e=>{if(!e.target.closest('button,video,#cake,.track,#lb,#gift'))burst(e.clientX,e.clientY,14,true)});
+addEventListener('pointerdown',e=>{if(!e.target.closest('button,video,#cake,.track,.mos,#lb,#gift'))burst(e.clientX,e.clientY,14,true)});
 
 $('#open').onclick=()=>{want=true;play();$('#gift').classList.add('gone');setTimeout(()=>{$('#hero').classList.add('go');burst(innerWidth*.25,innerHeight*.55,90);burst(innerWidth*.75,innerHeight*.55,90);rain()},500);setTimeout(()=>show(4),1600)};
 
