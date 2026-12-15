@@ -313,7 +313,7 @@ const wishes=[
  ["Halol rizq","Mehnatingning rohatini ko'r, rizqing keng va halol bo'lsin.","Butun sinf"],
  ["Tabassum","Shu samimiy tabassuming yuzingdan hech tushmasin. Sen kulsang — hammamiz kulamiz!","Do'stlaring"]
 ];
-const more=["Har yangi yoshing avvalgisidan ham chiroyli o'tsin!","To'yingda ham shunday birga o'tiramiz, xudo xohlasa!","Keyingi futbol o'yinida ham 2-raqam gol ursin!","Yana ko'p-ko'p palovli kechalar birga bo'lsin!","Qayerda bo'lsang ham, sinfdoshlaring seni sog'inadi va yaxshilik tilaydi.","Bilimda, mehnatda va odob-axloqda doim oldinda bo'l!","Hayoting hovuzdagi chiroqlardek yorqin va rang-barang bo'lsin!","Uzoq umr ko'r, nevaralaringga bizning sinf haqida hikoya qilib ber!"];
+const more=["Har yangi yoshing avvalgisidan ham chiroyli o'tsin!","Keyingi futbol o'yinida ham 2-raqam gol ursin!","Yana ko'p-ko'p palovli kechalar birga bo'lsin!","Qayerda bo'lsang ham, sinfdoshlaring seni sog'inadi va yaxshilik tilaydi.","Bilimda, mehnatda va odob-axloqda doim oldinda bo'l!","Hayoting hovuzdagi chiroqlardek yorqin va rang-barang bo'lsin!","Uzoq umr ko'r, nevaralaringga bizning sinf haqida hikoya qilib ber!"];
 $('#wishes').innerHTML=wishes.map((w,i)=>`<div class="w rv" style="--d:${i*.1}s"><h3>${w[0]}</h3>${w[1]}<small>— ${w[2]}</small></div>`).join('');
 let k=0;$('#next').onclick=e=>{const x=$('#extra');x.textContent=more[k++%more.length];x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop');burst(e.clientX,e.clientY,60)};
 
